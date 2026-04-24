@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Favorites - Crochet Creations</title>
+
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .favorites-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .favorites-header {
+      background: linear-gradient(135deg, #e87e9e, #ee9ca7);
+      color: white;
+      padding: 40px;
+      border-radius: 20px 20px 0 0;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(232, 126, 158, 0.3);
+    }
+    .favorites-header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .favorites-content {
+      background: white;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      padding: 40px;
+      min-height: 400px;
+    }
+
+    .empty-favorites {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .empty-favorites i {
+      font-size: 6rem;
+      color: #e0e0e0;
+      margin-bottom: 30px;
+    }
+    .empty-favorites h3 {
+      font-size: 1.8rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    .empty-favorites p {
+      color: #888;
+      margin-bottom: 30px;
+    }
+
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .favorite-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .favorite-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .favorite-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(232, 126, 158, 0.9);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    .favorite-image {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .favorite-info {
+      padding: 25px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .favorite-name {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .favorite-price {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #e87e9e;
+      margin-bottom: 20px;
+    }
+
+    .favorite-actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn-add-cart {
+      flex: 1;
+      background: linear-gradient(135deg, #6ebb6e, #5aa05a);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(110, 187, 110, 0.3);
+    }
+    .btn-add-cart:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(110, 187, 110, 0.4);
+    }
+
+    .btn-remove {
+      background: white;
+      border: 2px solid #e87e9e;
+      color: #e87e9e;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-weight: 600;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(232, 126, 158, 0.2);
+    }
+    .btn-remove:hover {
+      background: #e87e9e;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+      .favorites-grid {
+        grid-template-columns: 1fr;
+      }
+      .favorites-header h1 {
+        font-size: 2rem;
+      }
+      .favorite-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <div class="favorites-container">
+    <div class="favorites-header">
+      <h1><i class="fas fa-heart me-3"></i>My Favorites</h1>
+    </div>
+    <div class="favorites-content">
+      <div id="favorites-content">
+        <!-- Loaded by JS -->
+        <div class="text-center py-5">
+          <div class="spinner-border text-primary" role="status"></div>
+          <p class="mt-3">Loading your favorites...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/navigation.js"></script>
+
+  <script>
+    // Load navbar
+    fetch('includes/navbar.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('navbar-placeholder').innerHTML = html;
+        if (typeof navigationManager !== 'undefined') navigationManager.initialize();
+      });
+
+    let currentUser = null;
+    let favorites = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      currentUser = await authHelper.getCurrentUser();
+
+      if (!currentUser) {
+        showGuestMessage();
+        return;
+      }
+
+      await loadFavorites();
+    });
+
+    async function loadFavorites() {
+      try {
+        const { data, error } = await supabase
+          .from('favorites')
+          .select('product_id, products(id, name, price, image_url, category)')
+          .eq('user_id', currentUser.id);
+
+        if (error) throw error;
+
+        favorites = data.map(item => ({
+          id: item.product_id,
+          name: item.products.name,
+          price: parseFloat(item.products.price),
+          image: item.products.image_url || 'images/placeholder.jpg',
+          category: item.products.category
+        }));
+
+        renderFavorites();
+      } catch (err) {
+        console.error('Error loading favorites:', err);
+        showError('Failed to load favorites');
+      }
+    }
+
+    function renderFavorites() {
+      const container = document.getElementById('favorites-content');
+
+      if (favorites.length === 0) {
+        container.innerHTML = `
+          <div class="empty-favorites">
+            <i class="fas fa-heart-broken"></i>
+            <h3>No favorites yet</h3>
+            <p>Start adding items you love from the shop!</p>
+            <a href="shop.html" class="btn btn-primary btn-lg px-5">
+              <i class="fas fa-shopping-bag me-2"></i> Browse Products
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '<div class="favorites-grid"></div>';
+      const grid = container.querySelector('.favorites-grid');
+
+      favorites.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'favorite-card';
+        card.innerHTML = `
+          <div class="favorite-badge">
+            <i class="fas fa-heart me-1"></i> Favorite
+          </div>
+          <img src="${item.image}" alt="${item.name}" class="favorite-image">
+          <div class="favorite-info">
+            <div class="favorite-name">${item.name}</div>
+            <div class="favorite-price">$${item.price.toFixed(2)}</div>
+            <div class="favorite-actions">
+              <button class="btn-add-cart" onclick="addToCart(${item.id})">
+                <i class="fas fa-shopping-cart me-2"></i> Add to Cart
+              </button>
+              <button class="btn-remove" onclick="removeFavorite(${item.id})">
+                <i class="fas fa-trash me-2"></i> Remove
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function addToCart(productId) {
+      if (!currentUser) {
+        alert('Please log in to add items to cart');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      try {
+        const { data: existing } = await supabase
+          .from('cart_items')
+          .select('id, quantity')
+          .eq('user_id', currentUser.id)
+          .eq('product_id', productId)
+          .single();
+
+        if (existing) {
+          await supabase
+            .from('cart_items')
+            .update({ quantity: existing.quantity + 1 })
+            .eq('id', existing.id);
+        } else {
+          await supabase
+            .from('cart_items')
+            .insert({ user_id: currentUser.id, product_id: productId, quantity: 1 });
+        }
+
+        showToast('Added to cart!', 'success');
+      } catch (err) {
+        showToast('Error adding to cart', 'danger');
+        console.error(err);
+      }
+    }
+
+    async function removeFavorite(productId) {
+      try {
+        await supabase
+          .from('favorites')
+          .delete()
+          .eq('user_id', currentUser.id)
+          .eq('product_id', productId);
+
+        await loadFavorites(); // Refresh list
+        showToast('Removed from favorites', 'success');
+      } catch (err) {
+        showToast('Error removing favorite', 'danger');
+        console.error(err);
+      }
+    }
+
+    function showGuestMessage() {
+      document.getElementById('favorites-content').innerHTML = `
+        <div class="empty-favorites">
+          <i class="fas fa-user-lock"></i>
+          <h3>Please log in</h3>
+          <p>You need to be logged in to view your favorites</p>
+          <a href="index.html" class="btn btn-primary btn-lg px-5">Log In / Sign Up</a>
+        </div>
+      `;
+    }
+
+    function showError(message) {
+      document.getElementById('favorites-content').innerHTML = `
+        <div class="text-center py-5">
+          <i class="fas fa-exclamation-triangle fa-4x text-danger mb-4"></i>
+          <p class="text-danger">${message}</p>
+        </div>
+      `;
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+      toast.style.top = '20px';
+      toast.style.right = '20px';
+      toast.style.zIndex = '9999';
+      toast.style.minWidth = '300px';
+      toast.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      `;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="css/chatbot.css">
+<script src="js/chatbot.js"></script>
+</body>
+</html>

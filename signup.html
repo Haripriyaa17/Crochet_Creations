@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crochet Creations - Your Crafting Community</title>
+
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .hero-section {
+      background-image: url('https://cdn.pixabay.com/photo/2022/04/10/15/17/ice-cream-7123584_1280.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      padding: 100px 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    .auth-form {
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      padding: 50px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      backdrop-filter: blur(15px);
+      max-width: 450px;
+      margin: 0 auto;
+    }
+    .form-control {
+      background-color: #e9f5e9;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+    .form-control:focus {
+      box-shadow: 0 0 0 0.2rem rgba(110, 187, 110, 0.3);
+      border-color: #6ebb6e;
+    }
+    .btn-signup {
+      background: linear-gradient(135deg, #6ebb6e, #5aa05a);
+      border: none;
+      border-radius: 15px;
+      padding: 16px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 20px rgba(110, 187, 110, 0.4);
+      transition: all 0.3s;
+    }
+    .btn-signup:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(110, 187, 110, 0.5);
+    }
+    .btn-login {
+      background: linear-gradient(135deg, #e87e9e, #d1659e);
+      border: none;
+      border-radius: 15px;
+      padding: 16px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 20px rgba(232, 126, 158, 0.4);
+      transition: all 0.3s;
+    }
+    .btn-login:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(232, 126, 158, 0.5);
+    }
+    .form-toggle a {
+      color: #e87e9e;
+      font-weight: 600;
+    }
+
+    /* Welcome Card - Fixed & Improved */
+    .welcome-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 25px;
+      padding: 50px;
+      color: #333;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      max-width: 550px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+    .welcome-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(to right, #e87e9e, #6ebb6e);
+    }
+    .welcome-avatar {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #e87e9e, #6ebb6e);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      font-size: 3.5rem;
+      color: white;
+      box-shadow: 0 8px 25px rgba(232, 126, 158, 0.4);
+    }
+    .welcome-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #e87e9e, #6ebb6e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+    }
+    .welcome-subtitle {
+      font-size: 1.3rem;
+      color: #666;
+      margin-bottom: 40px;
+    }
+    .welcome-stats {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      background: linear-gradient(135deg, #f0f8f0, #e8f5e9);
+      padding: 25px;
+      border-radius: 20px;
+      min-width: 120px;
+      border: 1px solid rgba(110, 187, 110, 0.2);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #e87e9e;
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    /* Updated Button Styles for Welcome Card */
+    .welcome-actions {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+    .btn-continue-shopping {
+      background: linear-gradient(135deg, #6ebb6e, #5aa05a);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 18px 40px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(110, 187, 110, 0.4);
+      transition: all 0.3s;
+    }
+    .btn-continue-shopping:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(110, 187, 110, 0.5);
+    }
+    .btn-my-profile {
+      background: transparent;
+      color: #e87e9e;
+      border: 3px solid #e87e9e;
+      border-radius: 20px;
+      padding: 18px 40px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      box-shadow: 0 8px 25px rgba(232, 126, 158, 0.2);
+    }
+    .btn-my-profile:hover {
+      background: #e87e9e;
+      color: white;
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(232, 126, 158, 0.4);
+    }
+
+    .quick-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .quick-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 25px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      text-decoration: none;
+      color: #555;
+      min-width: 120px;
+      transition: all 0.3s;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .quick-link:hover {
+      background: #e9f5e9;
+      color: #e87e9e;
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    .quick-link i {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      color: #e87e9e;
+    }
+    .quick-link span {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 80px 0;
+      }
+      .welcome-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn-continue-shopping, .btn-my-profile {
+        width: 80%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 text-center text-lg-start">
+          <h1 class="display-4 fw-bold mb-4">Welcome to Crochet Creations</h1>
+          <p class="lead fs-3 mb-5">Handmade with love • Unique crochet items • Join our crafting community</p>
+          <div>
+            <a href="shop.html" class="btn btn-light btn-lg px-5 me-3 mb-3">Shop Now</a>
+            <a href="#" onclick="scrollToForm()" class="btn btn-outline-light btn-lg px-5 mb-3">Join Us</a>
+          </div>
+        </div>
+        <div class="col-lg-6" id="auth-container">
+          <!-- Auth forms or welcome card loaded by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/navigation.js"></script>
+
+  <script>
+    // Load navbar
+    fetch('includes/navbar.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('navbar-placeholder').innerHTML = html;
+        if (typeof navigationManager !== 'undefined') navigationManager.initialize();
+      });
+
+    function scrollToForm() {
+      document.getElementById('auth-container').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    let currentUser = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      currentUser = await authHelper.getCurrentUser();
+      updateAuthUI(currentUser);
+
+      authHelper.onAuthStateChange(async (event, session) => {
+        currentUser = session?.user || null;
+        updateAuthUI(currentUser);
+      });
+    });
+
+    async function updateAuthUI(user) {
+      const container = document.getElementById('auth-container');
+
+      if (user) {
+        const profile = await getProfile(user.id);
+        const name = profile?.full_name || user.email.split('@')[0] || 'Crafter';
+
+        container.innerHTML = `
+          <div class="welcome-card">
+            <div class="welcome-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <h2 class="welcome-title">Welcome back, ${name}!</h2>
+            <p class="welcome-subtitle">Ready to continue your crochet journey?</p>
+
+            <div class="welcome-stats">
+              <div class="stat-item">
+                <div class="stat-number" id="stat-orders">0</div>
+                <div class="stat-label">Orders</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" id="stat-favorites">0</div>
+                <div class="stat-label">Favorites</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" id="stat-cart">0</div>
+                <div class="stat-label">In Cart</div>
+              </div>
+            </div>
+
+            <div class="welcome-actions">
+              <a href="shop.html" class="btn-continue-shopping">
+                <i class="fas fa-shopping-bag me-3"></i> Continue Shopping
+              </a>
+              <a href="profile.html" class="btn-my-profile">
+                <i class="fas fa-user me-3"></i> My Profile
+              </a>
+            </div>
+
+            <div class="quick-links">
+              <a href="favorites.html" class="quick-link">
+                <i class="fas fa-heart"></i>
+                <span>My Favorites</span>
+              </a>
+              <a href="cart.html" class="quick-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Shopping Cart</span>
+              </a>
+              <a href="orders.html" class="quick-link">
+    <i class="fas fa-bag-shopping"></i>
+    <span>My Orders</span>
+  </a>
+            </div>
+          </div>
+        `;
+
+        loadUserStats(user.id);
+      } else {
+        container.innerHTML = `
+          <div class="auth-form">
+            <div id="signup-form">
+              <h3 class="text-center mb-4">Create Your Account</h3>
+              <form id="signupForm">
+                <input type="text" class="form-control" placeholder="Full Name" name="full_name" required>
+                <input type="email" class="form-control" placeholder="Email Address" name="email" required>
+                <input type="password" class="form-control" placeholder="Password (min 6 characters)" name="password" required>
+                <button type="submit" class="btn btn-signup w-100 mt-4">Sign Up</button>
+              </form>
+              <p class="text-center mt-4">
+                Already have an account? <a href="#" onclick="toggleForm('login')">Log in here</a>
+              </p>
+            </div>
+
+            <div id="login-form" style="display:none;">
+              <h3 class="text-center mb-4">Welcome Back!</h3>
+              <form id="loginForm">
+                <input type="email" class="form-control" placeholder="Email Address" name="email" required>
+                <input type="password" class="form-control" placeholder="Password" name="password" required>
+                <button type="submit" class="btn btn-login w-100 mt-4">Login</button>
+              </form>
+              <p class="text-center mt-4">
+                New to Crochet Creations? <a href="#" onclick="toggleForm('signup')">Create an account</a>
+              </p>
+            </div>
+          </div>
+        `;
+
+        attachAuthListeners();
+      }
+    }
+
+    function toggleForm(type) {
+      document.getElementById('signup-form').style.display = type === 'signup' ? 'block' : 'none';
+      document.getElementById('login-form').style.display = type === 'login' ? 'block' : 'none';
+    }
+
+    function attachAuthListeners() {
+      document.getElementById('signupForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const { error } = await authHelper.signUp(fd.get('email'), fd.get('password'), fd.get('full_name'));
+        if (error) {
+          alert('Signup failed: ' + error.message);
+        } else {
+          alert('Success! Please check your email to confirm your account.');
+        }
+      });
+
+      document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const { error } = await authHelper.signIn(fd.get('email'), fd.get('password'));
+        if (error) {
+          alert('Login failed: ' + error.message);
+        }
+      });
+    }
+
+    async function getProfile(userId) {
+      const { data } = await supabase.from('profiles').select('*').eq('id', userId).single();
+      return data;
+    }
+
+    async function loadUserStats(userId) {
+      try {
+        const [orders, favorites, cart] = await Promise.all([
+          supabase.from('orders').select('id').eq('user_id', userId),
+          supabase.from('favorites').select('id').eq('user_id', userId),
+          supabase.from('cart_items').select('quantity').eq('user_id', userId)
+        ]);
+
+        document.getElementById('stat-orders').textContent = orders.data?.length || 0;
+        document.getElementById('stat-favorites').textContent = favorites.data?.length || 0;
+        document.getElementById('stat-cart').textContent = cart.data?.reduce((s, i) => s + i.quantity, 0) || 0;
+      } catch (e) {
+        console.error('Error loading stats:', e);
+      }
+    }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="css/chatbot.css">
+<script src="js/chatbot.js"></script>
+</body>
+</html>

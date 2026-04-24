@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Crochet Creations</title>
+
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+    }
+    .contact-hero {
+      background-image: url('https://cdn.pixabay.com/photo/2016/11/28/10/48/crochet-1864716_1280.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 120px 0;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    .contact-form {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .custom-request-section {
+      background: #e6f7ff;
+      padding: 50px 0;
+      margin-top: 40px;
+    }
+    .form-control {
+      background-color: #e9f5e9;
+      border: none;
+      margin-bottom: 15px;
+    }
+    .btn-submit {
+      background-color: #6ebb6e;
+      color: white;
+    }
+    .contact-info {
+      background-color: #e6f7ff;
+      padding: 30px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Load shared navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <script>
+    fetch('includes/navbar.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('navbar-placeholder').innerHTML = data;
+        if (typeof navigationManager !== 'undefined') {
+          navigationManager.initialize();
+        }
+      });
+  </script>
+
+  <section class="contact-hero">
+    <div class="container text-center">
+      <h1 class="display-4 fw-bold">Get in Touch</h1>
+      <p class="lead">We're here to help with any questions or custom requests!</p>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-7">
+          <div class="contact-form">
+            <h3 class="text-center mb-4">Send Us a Message</h3>
+            <form id="contactForm">
+              <div class="mb-3">
+                <input type="text" class="form-control" id="name" placeholder="Your Name" required>
+              </div>
+              <div class="mb-3">
+                <input type="email" class="form-control" id="email" placeholder="Your Email" required>
+              </div>
+              <div class="mb-3">
+                <input type="text" class="form-control" id="subject" placeholder="Subject" required>
+              </div>
+              <div class="mb-3">
+                <textarea class="form-control" rows="5" id="message" placeholder="Your Message" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-submit w-100">Send Message</button>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="contact-info">
+            <h4 class="mb-4">Contact Information</h4>
+            <p><i class="fas fa-map-marker-alt me-2"></i>RV College of Engineering, Mysore Road, Bengaluru-59</p>
+            <p><i class="fas fa-envelope me-2"></i>support@crochet.com</p>
+            <p><i class="fas fa-phone me-2"></i>+91 98765 43210</p>
+            <p><i class="fas fa-clock me-2"></i>Monday - Friday: 9am - 5pm IST</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Request Section -->
+  <section class="custom-request-section">
+    <div class="container">
+      <h3 class="text-center mb-4">Request Custom Crochet Design</h3>
+      <p class="text-center mb-4">Share your idea, attach a reference image, and we'll create something unique for you!</p>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <form id="customRequestForm">
+            <div class="mb-3">
+              <textarea class="form-control" rows="5" id="custom-description" placeholder="Describe your custom design (colors, size, details) in detail with the description of the photo you share in words" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Reference Image</label>
+              <input type="file" class="form-control" id="custom-image" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-submit w-100">Submit Custom Request</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="text-center mt-4">
+        <p>&copy; 2025 Crochet Creations. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/navigation.js"></script>
+
+  <script>
+    // Load navbar
+    fetch('includes/navbar.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('navbar-placeholder').innerHTML = html;
+        if (typeof navigationManager !== 'undefined') navigationManager.initialize();
+      });
+
+    // General Contact Form
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+
+      try {
+        await supabase.from('contact_messages').insert({ name, email, subject, message });
+        alert('Message sent successfully!');
+      } catch (err) {
+        alert('Error sending message');
+      }
+    });
+
+document.getElementById('customRequestForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const description = document.getElementById('custom-description').value.trim();
+  if (!description) {
+    alert('Please describe your custom design');
+    return;
+  }
+
+  const file = document.getElementById('custom-image').files[0];
+  let image_url = null;
+
+  if (file) {
+    try {
+      const fileExt = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+      const fileName = `custom_${Date.now()}.${fileExt}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('custom-images')
+        .upload(fileName, file, {
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data } = supabase.storage
+        .from('custom-images')
+        .getPublicUrl(fileName);
+
+      image_url = data.publicUrl;
+    } catch (err) {
+      console.error('Upload failed:', err);
+      alert('Image upload failed. Check console for details.');
+      return;
+    }
+  }
+
+  try {
+    const { error } = await supabase.from('custom_requests').insert({
+      description,
+      image_url
+    });
+
+    if (error) throw error;
+
+    alert('Custom request submitted successfully!');
+    document.getElementById('customRequestForm').reset();
+  } catch (err) {
+    console.error('Submit failed:', err);
+    alert('Failed to submit request');
+  }
+});
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="css/chatbot.css">
+<script src="js/chatbot.js"></script>
+</body>
+</html>

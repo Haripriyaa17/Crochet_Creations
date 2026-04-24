@@ -1,0 +1,83 @@
+<!-- includes/navbar.html -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center fw-bold text-primary" href="signup.html">
+      <i class="fas fa-heart fa-2x me-2 text-pink"></i>
+      <span class="fs-4">Crochet Creations</span>
+    </a>
+
+    <!-- Toggler for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item">
+  <a class="nav-link px-3" href="signup.html">
+    <i class="fas fa-home me-1"></i> Home
+  </a>
+</li>
+        <li class="nav-item">
+          <a class="nav-link px-3" href="about.html">
+            <i class="fas fa-info-circle me-1"></i> About
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3" href="shop.html">
+            <i class="fas fa-store me-1"></i> Shop
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3" href="contact.html">
+            <i class="fas fa-envelope me-1"></i> Contact
+          </a>
+        </li>
+
+        <!-- Cart -->
+        <li class="nav-item">
+          <a class="nav-link px-3 position-relative" href="cart.html">
+            <i class="fas fa-shopping-cart fa-lg"></i>
+            <span id="cart-count" class="badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">0</span>
+          </a>
+        </li>
+
+        <!-- Favorites -->
+        <li class="nav-item">
+          <a class="nav-link px-3 position-relative" href="favorites.html">
+            <i class="fas fa-heart fa-lg text-danger"></i>
+            <span id="favorites-count" class="badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">0</span>
+          </a>
+        </li>
+
+        <!-- Profile / Login Dropdown -->
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle px-3" href="#" role="button" data-bs-toggle="dropdown">
+    <i class="fas fa-user-circle fa-lg"></i>
+  </a>
+  <ul class="dropdown-menu dropdown-menu-end" id="profile-dropdown-menu">
+    <!-- Everything inside will be dynamically replaced by navigation.js -->
+    <li id="auth-links">
+      <a class="dropdown-item" href="signup.html">
+        <i class="fas fa-sign-in-alt me-2"></i> Login / Sign Up
+      </a>
+    </li>
+  </ul>
+</li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Custom Styles for Navbar -->
+<style>
+  .text-pink { color: #e87e9e; }
+  .navbar .nav-link { font-weight: 500; color: #495057; transition: color 0.3s; }
+  .navbar .nav-link:hover { color: #e87e9e; }
+  .badge { font-size: 0.7rem; }
+  @media (max-width: 991px) {
+    .navbar-nav .nav-link { padding: 10px 15px !important; }
+  }
+</style>

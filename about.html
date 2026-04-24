@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Crochet Creations</title>
+
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .about-hero {
+      background-image: url('https://cdn.pixabay.com/photo/2020/03/12/12/38/wool-4926632_1280.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #FFE5B4;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+      padding: 140px 0;
+      position: relative;
+    }
+    .about-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+    }
+    .about-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+    .about-hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .about-hero .lead {
+      font-size: 1.6rem;
+      max-width: 800px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    .about-section {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      padding: 60px;
+      margin: -80px auto 60px;
+      position: relative;
+      z-index: 10;
+      max-width: 1000px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .about-section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .about-section p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .mission-section {
+      padding: 80px 0;
+      background: linear-gradient(to bottom, #ffffff, #f0f8f0);
+    }
+    .mission-section h3 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 30px;
+    }
+    .mission-section p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #555;
+    }
+    .mission-image {
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+    }
+    .mission-image:hover {
+      transform: scale(1.03);
+    }
+
+    .values-section {
+      padding: 80px 0;
+      background: #f8f9fa;
+    }
+    .values-section h3 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 50px;
+      text-align: center;
+    }
+    .value-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      height: 100%;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .value-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    .value-card h5 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #e87e9e;
+      margin-bottom: 20px;
+    }
+    .value-card p {
+      font-size: 1.1rem;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #343a40, #2c3034);
+      padding: 80px 0 40px;
+      color: white;
+    }
+    footer a {
+      color: #adb5bd;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    footer a:hover {
+      color: white;
+    }
+
+    @media (max-width: 992px) {
+      .about-hero {
+        padding: 100px 0;
+      }
+      .about-hero h1 {
+        font-size: 3rem;
+      }
+      .about-section {
+        padding: 40px 30px;
+        margin: -60px auto 40px;
+      }
+    }
+    @media (max-width: 768px) {
+      .about-hero h1 {
+        font-size: 2.5rem;
+      }
+      .about-hero .lead {
+        font-size: 1.3rem;
+      }
+      .about-section {
+        padding: 30px 20px;
+        margin: -40px auto 30px;
+      }
+      .mission-section, .values-section {
+        padding: 60px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Hero Section -->
+  <section class="about-hero">
+    <div class="container text-center">
+      <h1 class="display-3 fw-bold">Our Crochet Story</h1>
+      <p class="lead">Connecting crafters, sharing passion, creating community</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="container">
+    <div class="about-section">
+      <h2 class="text-center mb-5">Who We Are</h2>
+      <p class="lead text-center mb-4">
+        Crochet Creations began with a simple dream: to create a vibrant, supportive community for crochet enthusiasts of all skill levels.
+      </p>
+      <p class="text-center mb-4">
+        Founded in 2023 by a group of passionate crafters, we've grown from a small blog to a global platform that connects thousands of crochet lovers worldwide. Our journey is fueled by love for handmade art and the joy of creating something beautiful with yarn and hook.
+      </p>
+      <p class="text-center">
+        Today, we're proud to be your go-to destination for unique crochet items, inspiration, and connection with fellow crafters.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="mission-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h3 class="mb-4">Our Mission</h3>
+          <p class="lead mb-4">
+            We aim to inspire creativity, provide quality handmade items, and build a supportive community for crochet enthusiasts.
+          </p>
+          <p>
+            Whether you're a beginner learning your first chain stitch or an expert creating intricate designs, Crochet Creations is your home for learning, sharing, and growing. We believe every stitch tells a story, and every creation deserves to be celebrated.
+          </p>
+          <p>
+            Our carefully curated collection features handmade items crafted with love, using only the finest materials. Each piece is unique, just like the hands that made it.
+          </p>
+        </div>
+        <div class="col-md-6">
+          <img src="https://cdn.pixabay.com/photo/2017/02/14/17/50/hands-2066551_1280.jpg" alt="Crochet Mission" class="img-fluid mission-image">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="values-section">
+    <div class="container">
+      <h3 class="text-center mb-5">Our Core Values</h3>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="value-card">
+            <h5><i class="fas fa-palette text-primary me-3"></i> Creativity</h5>
+            <p>Encouraging unique expression and innovation through crochet. We celebrate every maker's individual style and vision.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="value-card">
+            <h5><i class="fas fa-users text-success me-3"></i> Community</h5>
+            <p>Building meaningful connections between crafters worldwide. Together, we share knowledge, inspiration, and support.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="value-card">
+            <h5><i class="fas fa-graduation-cap text-info me-3"></i> Education</h5>
+            <p>Providing resources and support for continuous learning. From beginners to experts, everyone has something to teach and learn.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5>Crochet Creations</h5>
+          <p>Your one-stop destination for handmade crochet items and community.</p>
+        </div>
+        <div class="col-md-2 mb-4">
+          <h5>Explore</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Account</h5>
+          <ul class="list-unstyled">
+            <li><a href="profile.html">My Profile</a></li>
+            <li><a href="favorites.html">Favorites</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Subscribe</h5>
+          <p>Get weekly patterns and crochet inspiration</p>
+          <div class="input-group">
+            <input type="email" class="form-control" placeholder="Your email">
+            <button class="btn btn-light">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <p>&copy; 2025 Crochet Creations. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/navigation.js"></script>
+
+  <script>
+    // Load navbar
+    fetch('includes/navbar.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('navbar-placeholder').innerHTML = html;
+        if (typeof navigationManager !== 'undefined') navigationManager.initialize();
+      });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="css/chatbot.css">
+<script src="js/chatbot.js"></script>
+</body>
+</html>

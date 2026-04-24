@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Crochet Creations</title>
+
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    .checkout-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .checkout-header {
+      background: linear-gradient(135deg, #6ebb6e, #5aa05a);
+      color: white;
+      padding: 30px;
+      border-radius: 15px 15px 0 0;
+      text-align: center;
+    }
+
+    .checkout-content {
+      background: white;
+      padding: 40px;
+      border-radius: 0 0 15px 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .order-summary {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+    }
+
+    .payment-option {
+      background: #e9f5e9;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .payment-option:hover {
+      background: #d8f0d8;
+      box-shadow: 0 4px 15px rgba(110, 187, 110, 0.2);
+    }
+    .payment-option.active {
+      background: #d8f0d8;
+      border: 2px solid #6ebb6e;
+    }
+
+    .qr-container {
+      text-align: center;
+      margin: 30px 0;
+      padding: 25px;
+      background: #f0f8f0;
+      border-radius: 15px;
+    }
+
+    .btn-complete {
+      background: linear-gradient(135deg, #e87e9e, #d1659e);
+      color: white;
+      border: none;
+      padding: 15px;
+      font-weight: 600;
+      border-radius: 15px;
+      width: 100%;
+      transition: all 0.3s;
+    }
+    .btn-complete:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(232, 126, 158, 0.3);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      font-size: 1.1rem;
+    }
+    .summary-row.total {
+      border-top: 2px solid #e87e9e;
+      margin-top: 15px;
+      padding-top: 15px;
+      font-weight: bold;
+      font-size: 1.3rem;
+      color: #e87e9e;
+    }
+
+    @media (max-width: 768px) {
+      .checkout-content {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <div class="checkout-container">
+    <div class="checkout-header">
+      <h1><i class="fas fa-lock me-3"></i>Secure Checkout</h1>
+    </div>
+    <div class="checkout-content">
+      <div class="order-summary">
+        <h4 class="mb-4">Order Summary</h4>
+        <div id="summary-items"></div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span id="shipping">$5.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax (10%)</span>
+          <span id="tax">$0.00</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="total">$0.00</span>
+        </div>
+      </div>
+
+      <h4 class="mb-4">Payment Method</h4>
+      <div class="payment-options">
+        <div class="payment-option" data-method="cod">
+          <h5><i class="fas fa-cash-register me-2"></i>Cash on Delivery</h5>
+          <p>Pay when your order arrives</p>
+        </div>
+        <div class="payment-option" data-method="online">
+          <h5><i class="fas fa-qrcode me-2"></i>Online Payment (QR Scan)</h5>
+          <p>Scan QR code to pay instantly</p>
+        </div>
+      </div>
+
+      <div id="qr-payment" style="display:none;">
+        <div class="qr-container">
+          <div id="qr-code"></div>
+          <p>Scan this QR to pay with your favorite UPI app</p>
+        </div>
+      </div>
+
+      <button class="btn-complete mt-4" onclick="completeCheckout()">
+        <i class="fas fa-check me-2"></i> Complete Order
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/navigation.js"></script>
+
+  <script>
+    // Load navbar
+    fetch('includes/navbar.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('navbar-placeholder').innerHTML = html;
+        if (typeof navigationManager !== 'undefined') navigationManager.initialize();
+      });
+
+    let currentUser = null;
+    let cartItems = [];
+    let selectedMethod = '';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      currentUser = await authHelper.getCurrentUser();
+
+      if (!currentUser) {
+        alert('Please log in to checkout');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      await loadCartItems();
+      setupPaymentOptions();
+    });
+
+    async function loadCartItems() {
+      try {
+        const { data } = await supabase
+          .from('cart_items')
+          .select('id, product_id, quantity, products(name, price)')
+          .eq('user_id', currentUser.id);
+
+        cartItems = data.map(item => ({
+          id: item.id,
+          productId: item.product_id,
+          name: item.products.name,
+          price: item.products.price,
+          quantity: item.quantity
+        }));
+
+        renderSummaryItems();
+        calculateTotal();
+      } catch (err) {
+        alert('Error loading cart');
+        console.error(err);
+      }
+    }
+
+    function renderSummaryItems() {
+      const container = document.getElementById('summary-items');
+      container.innerHTML = cartItems.map(item => `
+        <div class="summary-row">
+          <span>${item.name} x ${item.quantity}</span>
+          <span>$${ (item.price * item.quantity).toFixed(2) }</span>
+        </div>
+      `).join('');
+    }
+
+    function calculateTotal() {
+      const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const shipping = 5.00;
+      const tax = subtotal * 0.10;
+      const total = subtotal + shipping + tax;
+
+      document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('shipping').textContent = `$${shipping.toFixed(2)}`;
+      document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+      document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function setupPaymentOptions() {
+      document.querySelectorAll('.payment-option').forEach(option => {
+        option.addEventListener('click', () => {
+          document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+          option.classList.add('active');
+          selectedMethod = option.dataset.method;
+
+          if (selectedMethod === 'online') {
+            generateQRCode();
+            document.getElementById('qr-payment').style.display = 'block';
+          } else {
+            document.getElementById('qr-payment').style.display = 'none';
+          }
+        });
+      });
+    }
+
+    function generateQRCode() {
+      const qrContainer = document.getElementById('qr-code');
+      qrContainer.innerHTML = ''; // Clear previous QR
+      new QRCode(qrContainer, {
+        text: 'UPI://pay?pa=yourupiid@upi&pn=CrochetCreations&am=' + document.getElementById('total').textContent.replace('$', '') + '&cu=INR&tn=OrderPayment',
+        width: 200,
+        height: 200,
+        colorDark : "#000000",
+        colorLight : "#ffffff",
+        correctLevel : QRCode.CorrectLevel.H
+      });
+    }
+
+    async function completeCheckout() {
+      if (!selectedMethod) {
+        alert('Please select a payment method');
+        return;
+      }
+
+      const total = parseFloat(document.getElementById('total').textContent.replace('$', ''));
+      const items = cartItems.map(item => ({
+        product_id: item.productId,
+        quantity: item.quantity
+      }));
+
+      try {
+        const { data: order, error } = await supabase
+          .from('orders')
+          .insert({
+            user_id: currentUser.id,
+            total_amount: total,
+            status: 'pending',
+            payment_method: selectedMethod
+          })
+          .select('id')
+          .single();
+
+        if (error) throw error;
+
+        // Insert order items
+        await supabase
+          .from('order_items')
+          .insert(items.map(item => ({
+            order_id: order.id,
+            product_id: item.product_id,
+            quantity: item.quantity
+          })));
+
+        // Clear cart
+        await supabase.from('cart_items').delete().eq('user_id', currentUser.id);
+
+        alert('Order placed successfully! Order ID: ' + order.id);
+        window.location.href = 'orders.html';
+      } catch (err) {
+        alert('Error completing order');
+        console.error(err);
+      }
+    }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="css/chatbot.css">
+<script src="js/chatbot.js"></script>
+</body>
+</html>

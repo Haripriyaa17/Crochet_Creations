@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - Crochet Creations</title>
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+    .cart-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .cart-header {
+      background: linear-gradient(135deg, #e87e9e, #ee9ca7);
+      color: white;
+      padding: 40px;
+      border-radius: 20px 20px 0 0;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(232, 126, 158, 0.3);
+    }
+    .cart-header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .cart-content {
+      background: white;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .empty-cart {
+      text-align: center;
+      padding: 100px 40px;
+    }
+    .empty-cart i {
+      font-size: 7rem;
+      color: #e0e0e0;
+      margin-bottom: 30px;
+    }
+    .empty-cart h3 {
+      font-size: 2rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    .empty-cart p {
+      color: #888;
+      margin-bottom: 40px;
+      font-size: 1.2rem;
+    }
+    .cart-items {
+      padding: 30px;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      padding: 25px 0;
+      border-bottom: 1px solid #f0f0f0;
+      transition: all 0.3s ease;
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    .cart-item:hover {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 25px;
+      margin: 0 -25px;
+    }
+    .item-image {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-right: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .item-details {
+      flex: 1;
+    }
+    .item-name {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .item-price {
+      font-size: 1.3rem;
+      color: #e87e9e;
+      font-weight: 600;
+    }
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 0 30px;
+    }
+    .qty-btn {
+      width: 45px;
+      height: 45px;
+      background: #f0f0f0;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-btn:hover {
+      background: #e0e0e0;
+      transform: scale(1.1);
+    }
+    .qty-display {
+      font-size: 1.6rem;
+      font-weight: bold;
+      min-width: 60px;
+      text-align: center;
+    }
+    .item-total {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #333;
+      min-width: 120px;
+      text-align: right;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #dc3545;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 10px;
+      margin-left: 30px;
+      transition: all 0.3s;
+    }
+    .remove-btn:hover {
+      color: #c82333;
+      transform: scale(1.2);
+    }
+    .cart-summary {
+      background: linear-gradient(135deg, #f0f8f0, #e8f5e9);
+      padding: 40px;
+      text-align: right;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      font-size: 1.2rem;
+    }
+    .summary-row.total {
+      border-top: 3px solid #e87e9e;
+      margin-top: 20px;
+      padding-top: 25px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #e87e9e;
+    }
+    .checkout-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #6ebb6e, #5aa05a);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      padding: 20px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 30px;
+      transition: all 0.3s;
+      box-shadow: 0 8px 25px rgba(110, 187, 110, 0.4);
+    }
+    .checkout-btn:hover {
+      background: linear-gradient(135deg, #5aa05a, #4a934a);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(110, 187, 110, 0.5);
+    }
+    .continue-shopping {
+      display: block;
+      text-align: center;
+      margin-top: 40px;
+      font-size: 1.2rem;
+      color: #6ebb6e;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .continue-shopping:hover {
+      color: #5aa05a;
+    }
+    @media (max-width: 992px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: center;
+      }
+      .item-image {
+        margin: 0 auto 20px;
+      }
+      .quantity-controls {
+        margin: 20px auto;
+      }
+      .item-total {
+        text-align: center;
+        margin: 20px 0;
+      }
+      .remove-btn {
+        margin: 20px auto 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <div class="cart-container">
+    <div class="cart-header">
+      <h1><i class="fas fa-shopping-cart me-3"></i>Shopping Cart</h1>
+    </div>
+    <div class="cart-content">
+      <div class="cart-items" id="cart-items">
+        <!-- Loaded by JS -->
+        <div class="text-center py-5">
+          <div class="spinner-border text-primary" role="status"></div>
+          <p class="mt-3">Loading your cart...</p>
+        </div>
+      </div>
+
+      <div class="cart-summary" id="cart-summary" style="display:none;">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span id="shipping">$5.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax (10%)</span>
+          <span id="tax">$0.00</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="total">$0.00</span>
+        </div>
+        <!-- Real Checkout Button -->
+        <button class="checkout-btn" onclick="proceedToCheckout()">
+          <i class="fas fa-credit-card me-3"></i> Proceed to Checkout
+        </button>
+      </div>
+
+      <a href="shop.html" class="continue-shopping">
+        <i class="fas fa-arrow-left me-2"></i> Continue Shopping
+      </a>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/navigation.js"></script>
+
+  <script>
+    // Load navbar
+    fetch('includes/navbar.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('navbar-placeholder').innerHTML = html;
+        if (typeof navigationManager !== 'undefined') navigationManager.initialize();
+      });
+
+    let currentUser = null;
+    let cartItems = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      currentUser = await authHelper.getCurrentUser();
+
+      if (!currentUser) {
+        showGuestMessage();
+      } else {
+        await loadCart();
+      }
+    });
+
+    async function loadCart() {
+      try {
+        const { data, error } = await supabase
+          .from('cart_items')
+          .select('product_id, quantity, products(id, name, price, image_url)')
+          .eq('user_id', currentUser.id);
+
+        if (error) throw error;
+
+        cartItems = data.map(item => ({
+          id: item.product_id,
+          name: item.products.name,
+          price: parseFloat(item.products.price),
+          quantity: item.quantity,
+          image: item.products.image_url || 'images/placeholder.jpg'
+        }));
+
+        renderCart();
+      } catch (err) {
+        console.error('Error loading cart:', err);
+        showError('Failed to load cart');
+      }
+    }
+
+    function renderCart() {
+      const itemsContainer = document.getElementById('cart-items');
+      const summary = document.getElementById('cart-summary');
+
+      if (cartItems.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="empty-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <h3>Your cart is empty</h3>
+            <p>Add some beautiful crochet items to get started!</p>
+            <a href="shop.html" class="btn btn-primary btn-lg px-5">
+              <i class="fas fa-shopping-bag me-2"></i> Browse Products
+            </a>
+          </div>
+        `;
+        summary.style.display = 'none';
+        return;
+      }
+
+      summary.style.display = 'block';
+      itemsContainer.innerHTML = '';
+
+      cartItems.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" class="item-image">
+          <div class="item-details">
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">$${item.price.toFixed(2)}</div>
+          </div>
+          <div class="quantity-controls">
+            <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+            <span class="qty-display">${item.quantity}</span>
+            <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+          </div>
+          <div class="item-total">$${(item.price * item.quantity).toFixed(2)}</div>
+          <button class="remove-btn" onclick="removeItem(${item.id})">
+            <i class="fas fa-trash"></i>
+          </button>
+        `;
+        itemsContainer.appendChild(div);
+      });
+
+      calculateSummary();
+    }
+
+    function calculateSummary() {
+      const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const shipping = subtotal > 0 ? 5.00 : 0;
+      const tax = subtotal * 0.10;
+      const total = subtotal + shipping + tax;
+
+      document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('shipping').textContent = `$${shipping.toFixed(2)}`;
+      document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+      document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+    }
+
+    async function updateQuantity(productId, change) {
+      const item = cartItems.find(i => i.id === productId);
+      if (!item) return;
+
+      item.quantity += change;
+      if (item.quantity < 1) {
+        removeItem(productId);
+        return;
+      }
+
+      try {
+        await supabase
+          .from('cart_items')
+          .update({ quantity: item.quantity })
+          .eq('user_id', currentUser.id)
+          .eq('product_id', productId);
+
+        renderCart();
+      } catch (err) {
+        console.error('Update quantity error:', err);
+        showToast('Error updating quantity', 'danger');
+      }
+    }
+
+    async function removeItem(productId) {
+      try {
+        await supabase
+          .from('cart_items')
+          .delete()
+          .eq('user_id', currentUser.id)
+          .eq('product_id', productId);
+
+        cartItems = cartItems.filter(i => i.id !== productId);
+        renderCart();
+        showToast('Item removed from cart', 'success');
+      } catch (err) {
+        console.error('Remove item error:', err);
+        showToast('Error removing item', 'danger');
+      }
+    }
+
+    function proceedToCheckout() {
+      if (!currentUser) {
+        alert('Please log in to proceed to checkout');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      if (cartItems.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+
+      // Real redirect to checkout page
+      window.location.href = 'checkout.html';
+    }
+
+    function showGuestMessage() {
+      document.getElementById('cart-items').innerHTML = `
+        <div class="empty-cart">
+          <i class="fas fa-user-lock"></i>
+          <h3>Please log in</h3>
+          <p>You need to be logged in to view your cart</p>
+          <a href="index.html" class="btn btn-primary btn-lg px-5">Log In / Sign Up</a>
+        </div>
+      `;
+      document.getElementById('cart-summary').style.display = 'none';
+    }
+
+    function showError(message) {
+      document.getElementById('cart-items').innerHTML = `
+        <div class="text-center py-5">
+          <i class="fas fa-exclamation-triangle fa-5x text-danger mb-4"></i>
+          <p class="text-danger">${message}</p>
+        </div>
+      `;
+      document.getElementById('cart-summary').style.display = 'none';
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+      toast.style.top = '20px';
+      toast.style.right = '20px';
+      toast.style.zIndex = '9999';
+      toast.style.minWidth = '300px';
+      toast.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      `;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="css/chatbot.css">
+<script src="js/chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Custom Requests - Crochet Creations</title>
+
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    .requests-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .requests-header {
+      background: linear-gradient(135deg, #e87e9e, #ee9ca7);
+      color: white;
+      padding: 40px;
+      border-radius: 20px 20px 0 0;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(232, 126, 158, 0.3);
+    }
+    .requests-header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .requests-content {
+      background: white;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      padding: 40px;
+    }
+
+    .request-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+    .request-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    .request-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .request-id {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .request-status {
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+    }
+
+    .request-description {
+      margin-bottom: 20px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .request-image {
+      max-width: 300px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .request-price {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #e87e9e;
+      margin-bottom: 20px;
+    }
+
+    .request-response {
+      background: #f0f8f0;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    .no-requests {
+      text-align: center;
+      padding: 100px 40px;
+    }
+    .no-requests i {
+      font-size: 7rem;
+      color: #e0e0e0;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .request-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .request-status {
+        margin-top: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <div class="requests-container">
+    <div class="requests-header">
+      <h1><i class="fas fa-magic me-3"></i>My Custom Requests</h1>
+    </div>
+    <div class="requests-content" id="requests-list">
+      <!-- Loaded by JS -->
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-3">Loading your custom requests...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/navigation.js"></script>
+
+  <script>
+    // Load navbar
+    fetch('includes/navbar.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('navbar-placeholder').innerHTML = html;
+        if (typeof navigationManager !== 'undefined') navigationManager.initialize();
+      });
+
+    let currentUser = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      currentUser = await authHelper.getCurrentUser();
+
+      if (!currentUser) {
+        alert('Please log in to view your custom requests');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      await loadRequests();
+
+      // Realtime subscription for updates
+      supabase
+        .channel('custom-requests-updates')
+        .on('postgres_changes', {
+          event: 'UPDATE',
+          schema: 'public',
+          table: 'custom_requests',
+          filter: `user_id=eq.${currentUser.id}`
+        }, loadRequests)
+        .subscribe();
+    });
+
+    async function loadRequests() {
+      try {
+        const { data } = await supabase
+          .from('custom_requests')
+          .select('*')
+          .eq('user_id', currentUser.id)
+          .order('created_at', { ascending: false });
+
+        renderRequests(data || []);
+      } catch (err) {
+        console.error('Error loading requests:', err);
+        document.getElementById('requests-list').innerHTML = `
+          <div class="no-requests">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Error loading requests</h3>
+            <p>Please try again later</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderRequests(requests) {
+      const container = document.getElementById('requests-list');
+
+      if (requests.length === 0) {
+        container.innerHTML = `
+          <div class="no-requests">
+            <i class="fas fa-magic"></i>
+            <h3>No custom requests yet</h3>
+            <p>Submit a custom design request from the contact page!</p>
+            <a href="contact.html" class="btn btn-primary">Request Custom Design</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = requests.map(request => `
+        <div class="request-card">
+          <div class="request-header">
+            <div class="request-id">Request #${request.id}</div>
+            <span class="request-status badge ${getStatusClass(request.status)}">${request.status.toUpperCase()}</span>
+          </div>
+          <p class="request-description">${request.description}</p>
+          ${request.image_url ? `<img src="${request.image_url}" alt="Reference Image" class="request-image img-fluid">` : ''}
+          ${request.price ? `<p class="request-price">Quoted Price: $${request.price.toFixed(2)}</p>` : ''}
+          ${request.admin_response ? `
+            <div class="request-response">
+              <h6>Admin Response:</h6>
+              <p>${request.admin_response}</p>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function getStatusClass(status) {
+      const classes = {
+        pending: 'bg-warning',
+        in_review: 'bg-info',
+        priced: 'bg-primary',
+        completed: 'bg-success',
+        cancelled: 'bg-danger'
+      };
+      return classes[status] || 'bg-secondary';
+    }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
